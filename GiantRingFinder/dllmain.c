@@ -32,6 +32,8 @@ static void DrawArrowTip(int32 tipX, int32 tipY, int32 dx, int32 dy)
     RSDK.DrawLine(baseX + px, baseY + py, baseX - px, baseY - py, 0xFFFF00, 0xFF, 0, true);
 }
 
+static StateMachine(specialRingIdleState);
+
 static void GiantRingFinder_OnDraw(void *data)
 {
     if (VOID_TO_INT(data) != DRAWGROUP_COUNT - 1 || !SpecialRing || !ScreenInfo)
@@ -48,7 +50,7 @@ static void GiantRingFinder_OnDraw(void *data)
 
     foreach_all(SpecialRing, ring)
     {
-        if (!ring->active || !ring->enabled || ring->state != SpecialRing_State_Idle)
+        if (!ring->active || !ring->enabled || ring->state != specialRingIdleState)
             continue;
 
         int32 targetX = FROM_FIXED(ring->position.x - ScreenInfo->position.x);
@@ -97,6 +99,9 @@ static void GiantRingFinder_OnDraw(void *data)
 static void InitModAPI(void)
 {
     MOD_REGISTER_OBJECT_HOOK(SpecialRing);
+    specialRingIdleState = Mod.GetPublicFunction(NULL, "SpecialRing_State_Idle");
+    if (!specialRingIdleState)
+        return;
     Mod.AddModCallback(MODCB_ONDRAW, GiantRingFinder_OnDraw);
 }
 
