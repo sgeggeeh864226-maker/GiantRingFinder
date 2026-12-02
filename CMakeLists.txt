@@ -41,6 +41,7 @@ endif()
 add_library(GiantRingFinder SHARED
     ${GAMEAPI}/C/GameAPI/Game.c
     ${MOD_NAME}/dllmain.c
+    ${MOD_NAME}/Objects/SpecialRing.c
 )
 
 target_include_directories(GiantRingFinder PRIVATE
