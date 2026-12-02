@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   linux-compile-check:
     runs-on: ubuntu-latest
@@ -23,3 +26,10 @@ jobs:
 
       - name: Compile logic library (Linux validation only)
         run: cmake --build build --parallel 2
+
+      - name: Save compiled Linux library
+        uses: actions/upload-artifact@v4
+        with:
+          name: GiantRingFinder-linux-test-only
+          path: build/libGiantRingFinder.so
+          if-no-files-found: error
