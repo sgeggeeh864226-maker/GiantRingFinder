@@ -56,3 +56,24 @@ Source inspected: `SonicMania/Objects/Global/SpecialRing.c` and `SpecialRing.h` 
 ## Implementation status (updated)
 
 The object identity and collection lifecycle are now verified against source. The runtime overlay and Android build integration are still pending. No source binary or APK is claimed to be functional until it compiles against the user's exact engine revision and is tested in-game.
+
+
+## Experimental source added (0.1.0)
+
+The repository now contains:
+
+- `GiantRingFinder/mod.ini`
+- `GiantRingFinder/dllmain.c`
+- Root `CMakeLists.txt`
+
+The first C implementation registers an ONDRAW callback, enumerates `SpecialRing` entities, filters to enabled rings in the idle state, and attempts to draw yellow directional pointers. The source is intentionally marked experimental.
+
+### Not yet verified
+
+- This code has **not** been compiled.
+- The assumed screen-coordinate conversion using `ScreenInfo->position` needs confirmation on the target build.
+- The CMake file's `RETRO_REVISION=3`, loader version, and game version are provisional, not verified against the user's installed APK.
+- The Android decompilation build integration (including the correct source include paths and logic-link step) is not configured here.
+- No APK or installable mod binary has been produced.
+
+Do not install or treat this source as a working mod until it has been built and tested against the exact Android decompilation source and engine revision.
