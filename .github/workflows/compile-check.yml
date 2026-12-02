@@ -1,0 +1,25 @@
+name: GameAPI compile check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  linux-compile-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out GiantRingFinder
+        uses: actions/checkout@v4
+
+      - name: Check out matching GameAPI source
+        uses: actions/checkout@v4
+        with:
+          repository: RSDKModding/RSDKv5-GameAPI
+          path: RSDKv5-GameAPI
+
+      - name: Configure CMake
+        run: cmake -S . -B build -DRETRO_REVISION=3 -DRETRO_MOD_LOADER_VER=2 -DGAME_VERSION=6
+
+      - name: Compile logic library (Linux validation only)
+        run: cmake --build build --parallel 2
