@@ -75,9 +75,19 @@ jobs:
         working-directory: RSDKv5-Decompilation/android
         run: |
           ./gradlew assemble --no-daemon -PABIFILTERS="armeabi-v7a;arm64-v8a" -PRETRO_REVISION=3
-          mkdir -p "$GITHUB_WORKSPACE/artifacts/REV0U/GiantRingFinder"
-          cp -R app/jni/GiantRingFinder/build/. "$GITHUB_WORKSPACE/artifacts/REV0U/GiantRingFinder/"
-          cp "$GITHUB_WORKSPACE/GiantRingFinder/GiantRingFinder/mod.ini" "$GITHUB_WORKSPACE/artifacts/REV0U/GiantRingFinder/mod.ini"
+          out="$GITHUB_WORKSPACE/artifacts/REV0U/GiantRingFinder"
+          mkdir -p "$out"
+          for abi in arm64-v8a armeabi-v7a; do
+            lib="$(find app/.cxx/RelWithDebInfo -type f -name 'libGiantRingFinder.so' -path "*/$abi/*" -print -quit)"
+            if [ -z "$lib" ]; then
+              echo "Missing libGiantRingFinder.so for $abi"
+              find app/.cxx -type f -name 'libGiantRingFinder.so' -print
+              exit 1
+            fi
+            mkdir -p "$out/$abi"
+            cp "$lib" "$out/$abi/libGiantRingFinder.so"
+          done
+          cp "$GITHUB_WORKSPACE/GiantRingFinder/GiantRingFinder/mod.ini" "$out/mod.ini"
 
       - name: Clean Android build
         working-directory: RSDKv5-Decompilation/android
@@ -87,9 +97,19 @@ jobs:
         working-directory: RSDKv5-Decompilation/android
         run: |
           ./gradlew assemble --no-daemon -PABIFILTERS="armeabi-v7a;arm64-v8a" -PRETRO_REVISION=2
-          mkdir -p "$GITHUB_WORKSPACE/artifacts/REV02/GiantRingFinder"
-          cp -R app/jni/GiantRingFinder/build/. "$GITHUB_WORKSPACE/artifacts/REV02/GiantRingFinder/"
-          cp "$GITHUB_WORKSPACE/GiantRingFinder/GiantRingFinder/mod.ini" "$GITHUB_WORKSPACE/artifacts/REV02/GiantRingFinder/mod.ini"
+          out="$GITHUB_WORKSPACE/artifacts/REV02/GiantRingFinder"
+          mkdir -p "$out"
+          for abi in arm64-v8a armeabi-v7a; do
+            lib="$(find app/.cxx/RelWithDebInfo -type f -name 'libGiantRingFinder.so' -path "*/$abi/*" -print -quit)"
+            if [ -z "$lib" ]; then
+              echo "Missing libGiantRingFinder.so for $abi"
+              find app/.cxx -type f -name 'libGiantRingFinder.so' -print
+              exit 1
+            fi
+            mkdir -p "$out/$abi"
+            cp "$lib" "$out/$abi/libGiantRingFinder.so"
+          done
+          cp "$GITHUB_WORKSPACE/GiantRingFinder/GiantRingFinder/mod.ini" "$out/mod.ini"
 
       - name: Add install notes
         run: |
