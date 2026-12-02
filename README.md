@@ -86,3 +86,14 @@ The root CMake configuration has been aligned with the layout used by the offici
 A GitHub Actions workflow was added at `.github/workflows/compile-check.yml`. It checks out the GameAPI source and attempts a Linux shared-library compile on pushes to `main` or when manually started.
 
 This workflow is only a **source/build compatibility check**. A successful Linux compile would not prove Android compatibility and would not produce an installable Android APK. The configured revision/version values remain provisional until matched to the user's exact engine build.
+
+
+## Android packaging requirements
+
+The official RSDK Android build guide says a logic mod must be added to the Android build's `app/jni` directory as a symbolic link to the mod project root (the directory containing this repository's root `CMakeLists.txt`). The link name must match the `LogicFile` value in `mod.ini`; for this project that name is `GiantRingFinder`. The mod's `mod.ini` must also be copied into the runtime mods directory.
+
+For this repository, the intended Android integration is therefore:
+- Android build source: link named `GiantRingFinder` -> this repository's root.
+- Runtime mod metadata: `GiantRingFinder/mod.ini` -> the installed decompilation's mods folder.
+
+This still requires rebuilding the Android decompilation APK with the Android NDK/SDK. The official guide currently marks the Android instructions as incomplete/TODO, so the Linux compile workflow above is not a substitute for an Android build. No installable APK has been generated.
