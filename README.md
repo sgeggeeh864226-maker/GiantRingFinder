@@ -77,3 +77,12 @@ The first C implementation registers an ONDRAW callback, enumerates `SpecialRing
 - No APK or installable mod binary has been produced.
 
 Do not install or treat this source as a working mod until it has been built and tested against the exact Android decompilation source and engine revision.
+
+
+## Build validation added (not an Android APK)
+
+The root CMake configuration has been aligned with the layout used by the official RSDKv5 Example Mods. The overlay source now includes a local minimal SpecialRing entity definition and resolves the game's idle-state function through the GameAPI public-function lookup rather than directly linking an undeclared game symbol.
+
+A GitHub Actions workflow was added at `.github/workflows/compile-check.yml`. It checks out the GameAPI source and attempts a Linux shared-library compile on pushes to `main` or when manually started.
+
+This workflow is only a **source/build compatibility check**. A successful Linux compile would not prove Android compatibility and would not produce an installable Android APK. The configured revision/version values remain provisional until matched to the user's exact engine build.
