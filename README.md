@@ -40,3 +40,19 @@ Before producing a compatible Android build, the target engine revision, mod-loa
 - [RSDKv5 GameAPI](https://github.com/RSDKModding/RSDKv5-GameAPI)
 - [RSDK Modding Wiki: Building](https://rsdkmodding.com/Guides/RSDKv5/Decompilation/Building/)
 - [RSDK Modding Wiki: Mod Setup](https://rsdkmodding.com/Guides/RSDKv5/Decompilation/ModSetup/)
+
+
+## Confirmed SpecialRing behavior from decompilation
+
+The current decompilation source confirms:
+
+- `SpecialRing_StageLoad()` iterates all `SpecialRing` entities.
+- A ring with a positive `id` is enabled only when it has not already been collected in the save data (except Time Attack and Competition modes).
+- On collection, the entity changes from `SpecialRing_State_Idle` to `SpecialRing_State_Flash`; the game records the collected ID, then transitions to warp and destroys the entity.
+- Therefore, the mod should track entities whose `enabled` flag is true and stop displaying a target when the entity is no longer active or becomes disabled. It should not use the ordinary `Ring` object.
+
+Source inspected: `SonicMania/Objects/Global/SpecialRing.c` and `SpecialRing.h` in the official decompilation repository.
+
+## Implementation status (updated)
+
+The object identity and collection lifecycle are now verified against source. The runtime overlay and Android build integration are still pending. No source binary or APK is claimed to be functional until it compiles against the user's exact engine revision and is tested in-game.
